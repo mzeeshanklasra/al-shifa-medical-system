@@ -1,0 +1,103 @@
+AL SHIFA MEDICAL COMPANY - REAL MEDICAL MANAGEMENT SYSTEM v2.3
+============================================================
+
+START HERE (Windows)
+--------------------
+1. Install Python 3 from python.org. Tick "Add Python to PATH".
+2. Double-click RUN-Al-Shifa.bat.
+   - First run only: it creates a virtual environment (.venv) and a
+     Desktop shortcut, then opens the software. This takes a moment.
+   - Every later run: setup is skipped and the software opens directly.
+3. It opens at the LOGIN screen. Demo prices are setup estimates -
+   edit them in Inventory before selling for real.
+   (Demo view with sample sales, no login:
+    .venv\Scripts\python.exe app.py --demo)
+
+LIVE SEARCH (v2.3)
+------------------
+POS and Inventory search boxes update on EVERY character: type "p",
+then "pa", then "pan" and the matching medicines narrow instantly -
+no Search button, no Enter. The line under the search box shows how
+many results and the measured lookup time in nanoseconds/microseconds
+(hashed index). Down arrow jumps to results, Enter/double-click adds
+to cart.
+
+LOGINS, LOGOUT AND CLICKABLE BOXES (v2.2)
+-----------------------------------------
+Demo logins: owner/owner123, pharmacist/pharma123,
+             salesman/sales123, accountant/accounts123,
+             auditor/audit123, inventory/inventory123
+You will be forced to change the demo password on first login.
+Change every demo password before entering real data.
+- LOGOUT: red Logout button at the bottom of the sidebar AND at the
+  top-right of every page. Clicking it ends the session immediately,
+  clears the cart, and returns to the login screen - no page can be
+  reopened until you login again. Auto-logout after 45 minutes idle.
+- CLICKABLE BOXES: click any dashboard box (Today's sales, Low-stock,
+  Near-expiry, Quarantined, Owner alerts, Credit outstanding, ...)
+  and the matching screen opens already filtered to those records,
+  like Flash Fiber. "Show all" on the blue banner clears the filter.
+  Click a recent-sale row to open that invoice. Boxes your role
+  cannot open are not clickable.
+
+OWNER RULE: NO PRESCRIPTION REQUIRED AT POS
+-------------------------------------------
+No prescription is required for any medicine at checkout. The
+"Prescription ID (optional)" field at POS and the "Prescriptions
+(Optional)" section are records only - attach one if you want it on
+the sale, skip it if you do not.
+- Controlled medicines still get an automatic register entry at sale
+  time (patient = customer name, or "Walk-in").
+- Every Rx/controlled sale without a prescription is audit-logged.
+- To restore the prescription gate: Settings -> tick
+  "Compliance: require prescription at POS" (Owner only, default OFF).
+
+LEGAL CAUTION
+-------------
+Pakistan law may require a prescription for Schedule B/D and
+controlled medicines. Selling without one is the owner's
+responsibility and legal risk. This software records the sale; it
+does not make it lawful.
+
+COUNTERS, SHIFTS, USERS AND ROLES (v2.2)
+----------------------------------------
+- Counters & Shifts: C1/C2/C3 are ready; Owner can add/edit counters
+  (name, location, status, opening cash, printer, paper).
+- Before billing, open YOUR shift on YOUR assigned counter with the
+  opening cash float (shift bar on POS / Counters & Shifts page).
+  One open shift per counter and per user; nobody can bill on
+  another user's shift. Every sale is stamped with counter + shift.
+- Close shift: count the cash; variance needs an explanation and
+  alerts the owner. Handover: close your shift and open the next
+  user's shift on the same counter with the counted cash.
+- Users & Roles (Owner): create/edit/deactivate users, reset
+  passwords, unlock, assign counters, tune role permissions.
+  Roles: Owner, Pharmacist, Salesman, Accountant, Auditor
+  (read-only), Inventory Officer. Hard non-collision rules stay:
+  accountant/auditor/inventory can never sell; salesman can never
+  manage users, edit prices or void bills.
+
+DAILY BASICS
+------------
+- POS Billing: search brand / generic / barcode / Roman-Urdu word
+  (try "bukhar"), pick Unit, Strip (10) or Box/Pack, Add to cart,
+  choose Cash / Card / EasyPaisa / JazzCash / Credit, Checkout.
+  JazzCash/EasyPaisa/Card need the payment reference (TID).
+- Invoice & Print: print A4 or 80mm thermal, save PDF, reprint COPY,
+  process a return against the original invoice, or void a bill
+  (Owner/Pharmacist, reason required, owner alert logged).
+- Inventory: edit prices (history kept), low-stock reorder list.
+- Expiry & Recall: 0-30 / 31-60 / 61-90 day expiry value at risk.
+- Reports: till / day-close summary by payment method, expected cash,
+  blind cash count, owner alert log (price changes, voids, variance).
+- Settings & Logo (Owner only): store name/address/phone/licence
+  (prints on invoice only when filled), compliance toggle, encrypted
+  backup with your own passphrase.
+
+TESTS
+-----
+Double-click RUN-Tests.bat (75 tests), or:
+  python -m unittest discover -s tests -v
+
+The database file al-shifa.db is created next to app.py on first run.
+Keep backups (Settings) and the backup passphrase safe.
